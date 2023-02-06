@@ -1,0 +1,1 @@
+This page contains information regarding the creation of a scene using the `scene` object.
