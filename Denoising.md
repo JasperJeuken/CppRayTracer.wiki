@@ -1,0 +1,1 @@
+This page contains information regarding the denoising of a rendered scene, using [Intel® Open Image Denoise](https://www.openimagedenoise.org/).
