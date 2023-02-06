@@ -1,0 +1,1 @@
+This page contains information regarding the rendering of a scene.
