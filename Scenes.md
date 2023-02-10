@@ -262,6 +262,34 @@ The following example shows how to create a box, rotate it around the y-axis, tr
 ```
 Note that here, we are 'overwriting' the pointer to the box. This is because the `rotate_object_y` and `translate_object` functions return a new pointer to the transformed box. In case we want to keep the original box, we could use a different variable name for the transformed object.
 
+# Normal maps
+Normal maps are a way to add more detail to an object. They are a texture that contains the normal vector for each pixel. This means that the normal vector is not calculated from the surface geometry, but from the texture. This can be used to add more detail to an object, such as wrinkles or bumps.
+
+A normal map can be added to any object. To do this, create an object pointer as described above. Then, you can either load a normal map directly from a file:
+
+```c++
+    ...
+    // Create a sphere at (-1, 2, 0) with a radius of 1.0
+    auto s = sc.create_sphere(point3(-1, 2, 0), 1.0, material);
+
+    // Add the normal map to the sphere
+    s->load_normal_map("path/to/image.png", 0.5);
+```
+
+Or you can create a normal map from any texture:
+    
+```c++
+    ...
+    // Create a sphere at (-1, 2, 0) with a radius of 1.0
+    auto s = sc.create_sphere(point3(-1, 2, 0), 1.0, material);
+
+    // Create a normal map from a texture
+    auto normal_map = sc.create_noise_texture();
+    s->set_normal_map(normal_map, 0.5);
+```
+
+Note that the second argument in either the `load_normal_map` or `set_normal_map` function is the strength of the normal map. This is a value between 0 and 1, where 0 means that the normal map has no effect, and 1 means that the normal map is used as is. This value can also be negative, which means that the normal map is inverted.
+
 # Wrapping up
 In this post, we have seen how to create a scene using the `scene` class, set up the camera, as well as the environment. We have seen how to add objects to the scene, and how to create objects without adding them to the scene. We have also seen how to transform objects.
 
